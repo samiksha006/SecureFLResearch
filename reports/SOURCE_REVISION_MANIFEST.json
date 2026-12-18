@@ -1,8 +1,8 @@
 {
   "manifest_type": "SecureFLResearch source-content revision",
   "schema_version": 2,
-  "created_at_utc": "2026-12-09T04:34:37.363232+00:00",
-  "source_revision": "content-addressed snapshot; no VCS revision available",
+  "created_at_utc": "2026-12-18T05:38:52.367091+00:00",
+  "source_revision": "content-addressed snapshot; working tree based on git commit 77e05b1eee55a4fc25845a65b3e722203837e0b6 (uncommitted changes, if any, are captured by the per-file hashes)",
   "line_ending_normalization": "CRLF->LF before hashing (schema 2)",
   "scope": {
     "included_extensions": [
@@ -34,7 +34,7 @@
       "dataset/source manifest snapshots and the self-referential reproducibility report"
     ]
   },
-  "aggregate_sha256": "0f58d4b03b46ba0be2a66b746a6b9c6548ce5ff0c0ecd9ca709352c490acc9ed",
+  "aggregate_sha256": "b8d5d18add90ac67654b71f5d330fb4960f158b5338fa91e3dfecd7dd9e15ce9",
   "files": [
     {
       "path": ".github/workflows/ci.yml",
@@ -1783,6 +1783,14 @@
     {
       "path": "docs/FINAL_RESEARCH_PAPER_v1.0.md",
       "sha256": "79d8e9a74e580aad09e5c297398713ad33c331eb9f2abf110e13371ee7f3ebef"
+    },
+    {
+      "path": "docs/FINAL_RESEARCH_PAPER_v1.1.md",
+      "sha256": "f6de6cbc35d888ba5da687af4fc1ff838efd9f8374c1554d347ebcb68b3a648f"
+    },
+    {
+      "path": "docs/FINAL_RESEARCH_PAPER_v1.2.md",
+      "sha256": "f9233f6227fbb6d3a9824e5838ec7639d4dead7c2cc7f5e4494e000fe4405b40"
     },
     {
       "path": "docs/PHASE10_FINAL_RESEARCH_REVIEW.md",
