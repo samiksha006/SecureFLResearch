@@ -34,6 +34,10 @@ def _write_source_tree(root):
     (root / "reports" / "protocol.md").write_text("# Protocol\n", encoding="utf-8")
     (root / ".venv" / "Lib").mkdir(parents=True)
     (root / ".venv" / "Lib" / "ignored.py").write_text("secret = True\n", encoding="utf-8")
+    (root / ".venv-dashboard" / "Lib" / "site-packages").mkdir(parents=True)
+    (root / ".venv-dashboard" / "Lib" / "site-packages" / "ignored.py").write_text(
+        "VALUE = 42\n", encoding="utf-8"
+    )
     (root / ".env").write_text("TOKEN=do-not-hash\n", encoding="utf-8")
     (root / "configs").mkdir()
     (root / "configs" / "secrets.yaml").write_text("api_key: private\n", encoding="utf-8")
@@ -63,7 +67,7 @@ def test_source_manifest_generation_is_sorted_and_deterministic(tmp_path):
 
     assert first == second
     assert first["aggregate_sha256"] == later["aggregate_sha256"]
-    assert first["schema_version"] == 1
+    assert first["schema_version"] == 2
     assert first["created_at_utc"] == timestamp
     assert "platform" not in first
     paths = [entry["path"] for entry in first["files"]]
@@ -110,7 +114,7 @@ def test_source_manifest_refuses_unarchived_overwrite(tmp_path):
 
     archive_path = tmp_path / "reports" / "SOURCE_REVISION_MANIFEST_PREVIOUS.json"
     write_source_manifest(tmp_path, preserve_existing_to=archive_path)
-    assert json.loads(archive_path.read_text(encoding="utf-8"))["schema_version"] == 1
+    assert json.loads(archive_path.read_text(encoding="utf-8"))["schema_version"] == 2
     assert verify_source_manifest(tmp_path, manifest_path)["valid"]
 
 
@@ -185,3 +189,15 @@ def test_partition_identity_changes_when_seed_changes():
         build_partition_identity(dataset, first, "iid", seed=19)["assignments_sha256"]
         != (build_partition_identity(dataset, second, "iid", seed=20)["assignments_sha256"])
     )
+
+
+def test_existing_dataset_identity_is_reused_when_only_environment_metadata_differs(tmp_path):
+    _write_dataset(tmp_path)
+    manifest_path = write_manifest("mnist", tmp_path)
+    recorded = json.loads(manifest_path.read_text(encoding="utf-8"))
+    recorded["torchvision_version"] = "0.0.0-other-environment"
+    original = json.dumps(recorded, indent=2, sort_keys=True, ensure_ascii=True) + "\n"
+    manifest_path.write_text(original, encoding="utf-8")
+    assert write_manifest("mnist", tmp_path) == manifest_path
+    assert manifest_path.read_text(encoding="utf-8") == original  # reference not rewritten
+    assert verify_dataset_identity(manifest_path, tmp_path)["valid"]
